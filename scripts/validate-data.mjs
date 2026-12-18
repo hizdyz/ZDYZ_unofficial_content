@@ -165,20 +165,24 @@ try {
 /* ---------------- site-holiday.json ---------------- */
 try {
     const d = read('data/site-holiday.json');
-    const h = d.holiday || {};
-    for (const k of ['start', 'return', 'termStart']) {
-        if (h[k] && !ISO_CN.test(h[k])) err(`site-holiday.holiday.${k} 需要是 2026-11-30T10:45:00+08:00 这种格式`);
+    const h = d.holiday;
+    if (!h || typeof h !== 'object' || Array.isArray(h)) {
+        err('data/site-holiday.json 需要是 { "holiday": { ... } }');
     }
-    if (h.confidence && ['official', 'verbal', 'guess'].indexOf(h.confidence) < 0) {
+    const hh = h && typeof h === 'object' && !Array.isArray(h) ? h : {};
+    for (const k of ['start', 'return', 'termStart']) {
+        if (hh[k] && !ISO_CN.test(hh[k])) err(`site-holiday.holiday.${k} 需要是 2026-11-30T10:45:00+08:00 这种格式`);
+    }
+    if (hh.confidence && ['official', 'verbal', 'guess'].indexOf(hh.confidence) < 0) {
         err('site-holiday.holiday.confidence 只能是 official / verbal / guess');
     }
-    if (h.confidence === 'verbal' && !h.source) {
+    if (hh.confidence === 'verbal' && !hh.source) {
         err('口头通知（verbal）必须写 site-holiday.holiday.source，例如「班主任」「年级组」');
     }
-    if (h.confidence === 'guess' && h.start) {
+    if (hh.confidence === 'guess' && hh.start) {
         warn('传闻（guess）不要写具体 start，界面不会用它倒计时');
     }
-    if (h.updated && !MM_DD.test(h.updated)) err('site-holiday.holiday.updated 需要 MM-DD');
+    if (hh.updated && !MM_DD.test(hh.updated)) err('site-holiday.holiday.updated 需要 MM-DD');
     privacyCheck('site-holiday', d);
 } catch (e) {
     err(`data/site-holiday.json 解析失败：${e.message}`);
