@@ -82,7 +82,7 @@ scripts/validate-data.mjs   只读校验工具，不要改
 
 | 字段 | 规则 |
 |---|---|
-| `id` | 必填，`e` 开头；有 `body` 时用来生成独立页 `essay.html?id=…` |
+| `id` | 必填，`e` 开头；有 `body` 时用来生成独立页 `/pages/essay.html?id=…` |
 | `tag` | 选填，默认「杂谈」 |
 | `title` | 必填，一句话 |
 | `note` | 选填，副标题、署名或来源 |
