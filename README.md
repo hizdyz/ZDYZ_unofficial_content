@@ -149,19 +149,19 @@ scripts/validate-data.mjs   只读校验工具，不要改
 {
   "holiday": {
     "name": "月休",
-    "start": "2026-11-30T10:45:00+08:00",
-    "return": "2026-12-02T12:30:00+08:00",
+    "start": "2027-01-01T00:00:00+08:00",
+    "return": "2027-01-03T12:30:00+08:00",
     "termStart": "2026-09-01T08:00:00+08:00",
     "confidence": "official",
     "source": "学校通知",
-    "updated": "11-30"
+    "updated": "12-28"
   }
 }
 ```
 
 | 字段 | 规则 |
 |---|---|
-| `start` / `return` / `termStart` | `YYYY-MM-DDTHH:MM:SS+08:00`；**没确认就留空**，不要猜 |
+| `start` / `return` / `termStart` | `YYYY-MM-DDTHH:MM:SS+08:00`（没写具体时刻可写纯日期 `YYYY-MM-DD`，按东八区 0 点算）；**没确认就留空**，不要猜 |
 | `confidence` | `official` 正式 / `verbal` 口头 / `guess` 传闻 |
 | `source` | 消息来源，如「学校通知」「班主任」；`verbal` 必填 |
 | `updated` | 最后确认日期 `MM-DD` |
